@@ -67,6 +67,7 @@
                                  (pl . "PL") ; Polish
                                  (pt . "PT") ; Portuguese (all Portuguese varieties mixed)
                                  (ru . "RU") ; Russian
+                                 (ko . "KO") ; Korean
                                  ))
 
 (defun gt-deepl-lang (lang)
