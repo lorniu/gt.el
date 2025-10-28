@@ -194,7 +194,7 @@
 
 (defvar gt-current-translator nil)
 
-(defvar gt-source-text-transformer nil
+(defvar gt-source-text-transformer (lambda (text) (replace-regexp-in-string "[\r\n]" " " text))
   "A function used to preprocessing the text to translate or speak.
 With function signature (text &optional engine speak-p).")
 
