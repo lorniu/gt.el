@@ -110,7 +110,11 @@ Supported list: %s" lang (mapconcat #'car gt-deepl-langs-mapping ", "))))
 
 (cl-defmethod gt-parse ((_ gt-deepl-parser) task)
   (cl-loop for item in (oref task res)
-           for str = (decode-coding-string (mapconcat #'cdadr (cdar item) "\n") 'utf-8)
+           for ary = (alist-get 'translations item)
+           for str = (mapconcat
+                      (lambda (rec)
+                        (decode-coding-string (alist-get 'text rec) 'utf-8))
+                      ary "\n")
            collect (string-trim str) into lst
            finally (oset task res lst)))
 
